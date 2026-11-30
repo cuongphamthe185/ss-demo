@@ -1,0 +1,87 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.count {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filtersButton,
+.sort {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.filtersButton {
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+.filtersButton[data-active] {
+  border-color: var(--accent);
+  box-shadow: var(--selected-ring);
+  background: var(--accent-12);
+  color: var(--accent-text);
+}
+
+.sort {
+  gap: 4px;
+  padding-left: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sort:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sort select {
+  min-height: 34px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sort select:focus-visible {
+  outline: none;
+}
+
+.sort option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sortPrefix {
+  white-space: nowrap;
+}
+
+.list {
+  transition: opacity 160ms ease;
+}
+
+.dim {
+  opacity: 0.6;
+}
+
+@media (max-width: 767.98px) {
+  .filtersButton,
+  .sort,
+  .sort select {
+    min-height: 44px;
+  }
+
+}

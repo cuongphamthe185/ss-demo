@@ -1,0 +1,88 @@
+/* Boarding Pass design tokens (DESIGN-SPEC §3). Light is the default theme. */
+:root,
+:root[data-theme='light'] {
+  --bg: #fff8f3;
+  --card: #ffffff;
+  --line: #f0e2d8;
+  --ink: #2a1a12;
+  --muted: #7a6a60;
+  --faint: #a8968a;
+  --accent: #ff3e00;
+  /* Behind small white text: #ff3e00 is 3.5:1 with white, this one 4.5:1 (AA) */
+  --accent-solid: #dd3700;
+  --on-accent: #ffffff;
+  --accent-text: #c93400;
+  --soft: #ffe9df;
+  --ok: #1f8a4c;
+  --ok-text: #1a7f45;
+  --ok-soft: #e3f4ea;
+  --warn: #b45309;
+  --warn-text: #a14a08;
+  --warn-soft: #fdf0dc;
+  --code-bg: #2a1a12;
+  --code-ink: #ffd8c9;
+  --shadow: 0 8px 24px rgba(115, 51, 13, 0.08);
+  --shadow-hover: 0 14px 32px rgba(115, 51, 13, 0.14);
+  --sticky-bg: rgba(255, 248, 243, 0.98);
+  --skeleton: #f6ebe3;
+  --backdrop: rgba(42, 26, 18, 0.45);
+  --specimen: #fff8f3;
+
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --r-hero: 28px;
+  --r-ticket: 22px;
+  --r-tile: 18px;
+  --r-block: 16px;
+  --r-pill: 999px;
+
+  --column: 880px;
+  --gap: 28px;
+  --gutter: 24px;
+  --stub: 230px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1b1512;
+  --card: #261d18;
+  --line: #3a2d26;
+  --ink: #f6ece6;
+  --muted: #b8a89d;
+  --faint: #8a7a70;
+  --accent: #ff3e00;
+  --accent-solid: #dd3700;
+  --on-accent: #ffffff;
+  --accent-text: #ff7a4d;
+  --soft: #3a2218;
+  --ok: #4ade80;
+  --ok-text: #4ade80;
+  --ok-soft: #16301f;
+  --warn: #fbbf24;
+  --warn-text: #fbbf24;
+  --warn-soft: #33280f;
+  --code-bg: #120d0a;
+  --code-ink: #ffd8c9;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --sticky-bg: rgba(27, 21, 18, 0.98);
+  --skeleton: #2f2420;
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --specimen: #1f1814;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --stub: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gap: 18px;
+    --gutter: 16px;
+    --r-ticket: 20px;
+    --r-hero: 24px;
+  }
+}

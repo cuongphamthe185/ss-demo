@@ -1,0 +1,323 @@
+/* Columns come from FlightTable (--cols / --areas) so the header lines up. */
+.row {
+  border-bottom: 1px solid var(--border);
+}
+
+.row[data-expanded] {
+  background: var(--surface-2);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-areas: var(--areas);
+  column-gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: background var(--ease);
+}
+
+.summary:hover {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+.row[data-expanded] .summary:hover {
+  background: transparent;
+}
+
+.summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.cAirline {
+  grid-area: airline;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.airlineText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.numbers {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.inlineTag,
+.inlineAlliance,
+.mRoute,
+.mMeta {
+  display: none;
+}
+
+.cDepart,
+.cArrive {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cDepart {
+  grid-area: depart;
+}
+
+.cArrive {
+  grid-area: arrive;
+}
+
+.time {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offset {
+  margin-left: 2px;
+  color: var(--warn-text);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.code {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cDuration {
+  grid-area: duration;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.durationLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.duration {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 8px;
+  background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.stopDot {
+  background: var(--surface);
+  border: 1.5px solid var(--warn);
+}
+
+.row[data-expanded] .stopDot {
+  background: var(--surface-2);
+}
+
+.stops,
+.nonstop {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stops {
+  color: var(--muted);
+}
+
+.nonstop {
+  color: var(--ok-text);
+}
+
+.cAlliance {
+  grid-area: alliance;
+  display: flex;
+}
+
+.alliances {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.noAlliance {
+  color: var(--muted);
+}
+
+.cPrice {
+  grid-area: price;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  text-align: right;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.perAdult,
+.note {
+  font-size: 11px;
+}
+
+.perAdult {
+  color: var(--muted);
+}
+
+.note {
+  color: var(--accent-text);
+}
+
+.chevron {
+  grid-area: chevron;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.arrow {
+  color: var(--muted);
+}
+
+.detail {
+  padding: 4px 20px 20px 64px;
+}
+
+/* Alliance column folded next to the name (narrow desktop and iPad) */
+@media (max-width: 1279.98px) {
+  .cAlliance {
+    display: none;
+  }
+
+  .inlineAlliance {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .detail {
+    padding-left: 20px;
+  }
+}
+
+/* iPhone: each row is a two-line card */
+@media (max-width: 767.98px) {
+  .row {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'airline airline price'
+      'route meta meta';
+    row-gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .cAirline {
+    gap: 10px;
+  }
+
+  .numbers,
+  .cDepart,
+  .cArrive,
+  .cDuration,
+  .chevron,
+  .perAdult {
+    display: none;
+  }
+
+  .inlineTag {
+    display: inline-flex;
+  }
+
+  .inlineAlliance {
+    margin-left: auto;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .note {
+    display: none;
+  }
+
+  .mRoute {
+    grid-area: route;
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mMeta {
+    grid-area: meta;
+    display: block;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .mMeta[data-nonstop] {
+    color: var(--ok-text);
+  }
+
+  .detail {
+    padding: 4px 16px 16px;
+  }
+}

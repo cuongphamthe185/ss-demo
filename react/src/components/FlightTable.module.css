@@ -1,0 +1,118 @@
+.table {
+  --cols: minmax(150px, 230px) minmax(64px, 110px) minmax(160px, 220px) minmax(64px, 110px) 70px
+    minmax(100px, 1fr) 14px;
+  --areas: 'airline depart duration arrive alliance price chevron';
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-areas: var(--areas);
+  column-gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.moreButton {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: none;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.moreButton:hover {
+  background: var(--accent-12);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+  color: var(--muted);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.emptyBody {
+  max-width: 40ch;
+  font-size: 13px;
+}
+
+.emptyButton {
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-chip);
+  background: var(--accent-12);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+@media (max-width: 1279.98px) {
+  .table {
+    --cols: minmax(150px, 1.6fr) minmax(60px, 84px) minmax(130px, 1.1fr) minmax(60px, 84px)
+      minmax(96px, 1fr) 14px;
+    --areas: 'airline depart duration arrive price chevron';
+  }
+
+  .hAlliance {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .table {
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .header {
+    display: none;
+  }
+
+  .moreButton {
+    min-height: 44px;
+  }
+}

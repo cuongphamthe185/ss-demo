@@ -1,0 +1,26 @@
+node_modules
+dist
+.env*.local
+.wrangler
+*.log
+.DS_Store
+
+# Personal research / design working files
+docs/
+integration/
+rollback/
+design/
+
+# AI assistant / agent tooling
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.codegraph/
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.copilot/
+.windsurf/
+.codeium/

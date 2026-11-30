@@ -1,0 +1,208 @@
+.strip {
+  position: relative;
+  /* The track size follows the strip's own width (see the @container rule) */
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.day:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.day[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: var(--selected-ring);
+  background: var(--surface-2);
+}
+
+.day:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bottom {
+  align-items: flex-end;
+}
+
+.date {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day[aria-pressed='true'] .date {
+  color: var(--text);
+}
+
+.low {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: var(--radius-tag);
+  background: var(--ok-12);
+  color: var(--ok-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.day[data-cheapest] .price {
+  color: var(--ok-text);
+}
+
+/* Price level: a fixed track (same size and baseline in every cell) whose fill
+   rises with the day's lowest fare relative to the week. */
+.track {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.fill {
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 3px;
+  background: var(--muted);
+  opacity: 0.55;
+  transition: height var(--ease);
+}
+
+.day[data-cheapest] .fill {
+  background: var(--ok);
+  opacity: 1;
+}
+
+.day[aria-pressed='true'] .fill {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.legendIcon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.legendIcon span {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.legendIcon span:nth-child(1) {
+  height: 4px;
+}
+
+.legendIcon span:nth-child(2) {
+  height: 8px;
+}
+
+.legendIcon span:nth-child(3) {
+  height: 12px;
+}
+
+.skeleton {
+  background: var(--skeleton);
+  border-color: transparent;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+/* Same boxes as a loaded day (so the height matches), content hidden */
+.skeleton > * {
+  visibility: hidden;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* A narrow strip (small desktops, iPad): a slimmer track so the price keeps its room */
+@container (max-width: 900px) {
+  .track {
+    width: 6px;
+    height: 24px;
+  }
+}
+
+/* iPhone: a horizontal scroller with scroll snap */
+@media (max-width: 767.98px) {
+  .strip {
+    display: flex;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day {
+    flex: none;
+    min-width: 92px;
+    min-height: 64px;
+    scroll-snap-align: start;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+}

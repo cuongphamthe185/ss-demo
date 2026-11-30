@@ -1,0 +1,87 @@
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: calc(100dvh - 60px);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100dvh;
+  padding: 24px 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px var(--gutter) 32px;
+  border-left: 1px solid var(--border);
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Thin progress bar while a transition is pending */
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--accent);
+  animation: slide 900ms ease-in-out infinite;
+}
+
+.progress[data-active] {
+  opacity: 1;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::after {
+    width: 100%;
+    animation: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .main {
+    gap: 16px;
+    padding: 16px var(--gutter) 28px;
+  }
+}

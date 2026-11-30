@@ -1,0 +1,71 @@
+/* Flight Deck design tokens (DESIGN-SPEC section 2). Dark is the default. */
+:root,
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #141c2b;
+  --surface-2: #1a2333;
+  --border: #243044;
+  --text: #e6edf7;
+  --muted: #8a97ad;
+  --faint: #5b6880;
+  --accent: #61dafb;
+  --on-accent: #0b1220;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  /* Text in accent/ok/warn: same as the token on dark, darker on light for AA on tinted fills */
+  --accent-text: #61dafb;
+  --ok-text: #4ade80;
+  --warn-text: #fbbf24;
+  --backdrop: rgb(0 0 0 / 0.55);
+  --skeleton: #1f2a3c;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef3f8;
+  --border: #dde3ec;
+  --text: #0f172a;
+  --muted: #5b6880;
+  --faint: #8a97ad;
+  --accent: #087ea4;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --warn: #b45309;
+  --accent-text: #066482;
+  --ok-text: #116530;
+  --warn-text: #92400e;
+  --backdrop: rgb(0 0 0 / 0.55);
+  --skeleton: #e3e9f1;
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'Inter Variable', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --radius-chip: 6px;
+  --radius-card: 8px;
+  --radius-tag: 4px;
+  --radius-pill: 999px;
+
+  --accent-12: color-mix(in srgb, var(--accent) 12%, transparent);
+  --ok-12: color-mix(in srgb, var(--ok) 12%, transparent);
+  --warn-12: color-mix(in srgb, var(--warn) 12%, transparent);
+  --warn-8: color-mix(in srgb, var(--warn) 8%, transparent);
+
+  --ease: 140ms ease;
+  --row-mark: 28px;
+  /* Side padding of the main column (the phone date strip bleeds into it) */
+  --gutter: 28px;
+  /* Selected state: the 1px border plus this inset ring reads as a 1.5px accent border */
+  --selected-ring: inset 0 0 0 0.5px var(--accent);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --row-mark: 24px;
+    --gutter: 16px;
+  }
+}

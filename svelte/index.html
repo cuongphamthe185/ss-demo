@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fff8f3" />
+    <meta
+      name="description"
+      content="Boarding Pass: a Hanoi → London flight demo built with Svelte 5 and @soaring-symbols/svelte. Illustrative data."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Boarding Pass · Svelte 5</title>
+    <script>
+      // Theme and language before the first paint (same keys as src/core/storage.ts)
+      ;(function () {
+        var root = document.documentElement
+        var theme = 'light'
+        var locale = null
+        try {
+          var t = localStorage.getItem('ss-demo:theme')
+          if (t === 'light' || t === 'dark') theme = t
+          var l = localStorage.getItem('ss-demo:locale')
+          if (l === 'vi' || l === 'en') locale = l
+        } catch (e) {}
+        if (!locale) {
+          var langs = (navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || '']
+          )
+          locale = 'en'
+          for (var i = 0; i < langs.length; i++) {
+            if (String(langs[i]).toLowerCase().indexOf('vi') === 0) locale = 'vi'
+          }
+        }
+        root.setAttribute('data-theme', theme)
+        root.setAttribute('lang', locale)
+        root.style.colorScheme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1b1512' : '#fff8f3')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

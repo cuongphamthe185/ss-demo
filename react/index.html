@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1220" />
+    <script>
+      // Theme and language before the first paint (same keys and rules as src/core/storage.ts).
+      ;(function () {
+        var root = document.documentElement
+        var theme = null
+        var locale = null
+        try {
+          theme = localStorage.getItem('ss-demo:theme')
+          locale = localStorage.getItem('ss-demo:locale')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark'
+        if (locale !== 'vi' && locale !== 'en') {
+          var langs = navigator.languages || [navigator.language || '']
+          locale = 'en'
+          for (var i = 0; i < langs.length; i++) {
+            if (String(langs[i]).toLowerCase().indexOf('vi') === 0) locale = 'vi'
+          }
+        }
+        root.setAttribute('data-theme', theme)
+        root.setAttribute('lang', locale)
+        root.style.colorScheme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1220' : '#f6f8fb')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

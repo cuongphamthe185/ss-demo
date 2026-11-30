@@ -1,0 +1,33 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.disclaimer {
+  max-width: 120ch;
+}
+
+.notice {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.versions {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.sibling {
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 767.98px) {
+  .footer {
+    padding: 20px 16px 28px;
+  }
+}

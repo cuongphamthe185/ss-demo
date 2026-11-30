@@ -1,0 +1,142 @@
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 32px;
+}
+
+.timelineCol {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.segment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--accent);
+}
+
+.stop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 13px;
+}
+
+.stopTime {
+  font-weight: 700;
+}
+
+.plus {
+  color: var(--warn-text);
+}
+
+.segMeta,
+.operated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.operated {
+  color: var(--text);
+}
+
+.layover {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  border-radius: var(--radius-chip);
+  background: var(--warn-8);
+  color: var(--warn-text);
+  font-size: 12px;
+}
+
+.flags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.localTimes {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 1 260px;
+  min-width: 0;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  margin: 12px 12px 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+
+.caption {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.tail {
+  display: inline-flex;
+  flex: none;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 767.98px) {
+  .cards {
+    flex-basis: 100%;
+  }
+}
