@@ -7,7 +7,7 @@ import App from './App'
 describe('App (server render)', () => {
   it('renders the shell in English with the metadata, skeletons and Lab specimens', () => {
     const html = renderToString(<App locale="en" />)
-    expect(html).toContain('Flight Deck')
+    expect(html).toContain('Flydeck')
     expect(html).toContain('<title>')
     expect(html).toContain('name="description"')
     expect(html).toContain('Built with React 19')

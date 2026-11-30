@@ -1,4 +1,4 @@
-/** The Flight Deck glyph: three orbits (a nod to React) around a small plane. */
+/** The Flydeck glyph: three orbits (a nod to React) around a small plane. */
 export function AtomGlyph({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">

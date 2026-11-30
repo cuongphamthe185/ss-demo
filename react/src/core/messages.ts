@@ -6,13 +6,13 @@ import type { Locale } from './types'
 
 const en = {
   // Brand, top bar
-  brandReact: 'Flight Deck',
-  brandSvelte: 'Boarding Pass',
+  brandReact: 'Flydeck',
+  brandSvelte: 'Farepass',
   builtWithReact: 'Built with React 19',
   builtWithSvelte: 'Built with Svelte 5',
   seeReactVersion: 'See the React version ↗',
   seeSvelteVersion: 'See the Svelte version ↗',
-  siblingLinkLabel: 'Open the same demo built with {framework} (new tab)',
+  siblingLinkLabel: 'Open the same search built with {framework} (new tab)',
   language: 'Language',
   langVi: 'VI',
   langEn: 'EN',
@@ -184,7 +184,7 @@ const en = {
 
   // Footer
   footerDisclaimer:
-    'Airline and alliance names, logos and marks are trademarks of their owners, shown only to identify them. This demo is not affiliated with or endorsed by any airline or alliance.',
+    'Airline and alliance names, logos and marks are trademarks of their owners, shown only to identify them. This site is not affiliated with or endorsed by any airline or alliance.',
   footerMarksBy: 'Marks by Soaring Symbols',
   footerSite: 'soaringsymbols.org',
   footerDisclaimerLink: 'Disclaimer',
@@ -206,13 +206,13 @@ export type MessageKey = keyof typeof en
 export type Messages = Readonly<Record<MessageKey, string>>
 
 const vi: Messages = {
-  brandReact: 'Flight Deck',
-  brandSvelte: 'Boarding Pass',
+  brandReact: 'Flydeck',
+  brandSvelte: 'Farepass',
   builtWithReact: 'Xây dựng bằng React 19',
   builtWithSvelte: 'Xây dựng bằng Svelte 5',
   seeReactVersion: 'Xem bản React ↗',
   seeSvelteVersion: 'Xem bản Svelte ↗',
-  siblingLinkLabel: 'Mở bản demo dựng bằng {framework} (thẻ mới)',
+  siblingLinkLabel: 'Mở cùng trang tìm chuyến dựng bằng {framework} (thẻ mới)',
   language: 'Ngôn ngữ',
   langVi: 'VI',
   langEn: 'EN',
@@ -369,7 +369,7 @@ const vi: Messages = {
   labError: 'Tổ hợp này gây lỗi: {message}',
 
   footerDisclaimer:
-    'Tên, logo và biểu tượng của các hãng bay và liên minh là thương hiệu của chủ sở hữu, chỉ dùng để nhận diện. Bản demo này không liên kết với, cũng không được bảo trợ bởi hãng bay hay liên minh nào.',
+    'Tên, logo và biểu tượng của các hãng bay và liên minh là thương hiệu của chủ sở hữu, chỉ dùng để nhận diện. Trang này không liên kết với, cũng không được bảo trợ bởi hãng bay hay liên minh nào.',
   footerMarksBy: 'Logo từ Soaring Symbols',
   footerSite: 'soaringsymbols.org',
   footerDisclaimerLink: 'Tuyên bố miễn trừ',

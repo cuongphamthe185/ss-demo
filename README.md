@@ -4,10 +4,10 @@ Two small flight-search demos that put the [Soaring Symbols](https://soaringsymb
 
 | | Framework | Package | Concept | Default |
 |---|---|---|---|---|
-| [`react/`](react) | React 19 + Vite | `@soaring-symbols/react@0.6.2-beta.0` | **Flight Deck** — dense dashboard: filter sidebar, sortable table, expandable rows | dark |
-| [`svelte/`](svelte) | Svelte 5 (runes) + Vite | `@soaring-symbols/svelte@0.6.2-beta.0` | **Boarding Pass** — editorial landing: animated route arc, ticket cards, built-in transitions | light |
+| [`react/`](react) | React 19 + Vite | `@soaring-symbols/react@0.6.2-beta.0` | **Flydeck** — dense dashboard: filter sidebar, sortable table, expandable rows | dark |
+| [`svelte/`](svelte) | Svelte 5 (runes) + Vite | `@soaring-symbols/svelte@0.6.2-beta.0` | **Farepass** — editorial landing: animated route arc, ticket cards, built-in transitions | light |
 
-Live: React — _TBD_ · Svelte — _TBD_ (Cloudflare Pages)
+Live: React — <https://flydeck.pages.dev> · Svelte — <https://farepass.pages.dev> (Cloudflare Pages)
 
 Both pages show the same 22 illustrative itineraries from Hà Nội (HAN) to London (LHR / LGW / STN) across 19 airlines, in Vietnamese and English, light and dark, from iPhone to desktop. Every airline and alliance mark comes from the package components; each app also has a **Component Lab** to try every prop (`type`, `variant`, `size`, `color`, `since`, `baseUrl`, `fallback`) against the live catalog.
 

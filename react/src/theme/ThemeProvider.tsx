@@ -3,7 +3,7 @@ import { THEME_COLORS } from '../app-config'
 import { isTheme, savedTheme, saveTheme, type Theme } from '../core'
 import { ThemeContext, type ThemeValue } from './theme-context'
 
-/** Flight Deck defaults to dark. */
+/** Flydeck defaults to dark. */
 const DEFAULT_THEME: Theme = 'dark'
 
 function initialTheme(): Theme {
